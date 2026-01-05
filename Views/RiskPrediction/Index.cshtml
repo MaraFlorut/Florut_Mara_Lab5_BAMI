@@ -1,0 +1,45 @@
+﻿@model Florut_Mara_Lab5.Models.RiskPredictionViewModel
+
+@{
+    ViewData["Title"] = "Risk Prediction";
+}
+
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Index" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-group mb-3">
+                <label asp-for="InspectionType" class="control-label">Inspection Type</label>
+                <input asp-for="InspectionType" class="form-control" placeholder="Ex: Canvas, Routine etc." />
+                <span asp-validation-for="InspectionType" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="ViolationDescription" class="control-label">Description</label>
+                <textarea asp-for="ViolationDescription" class="form-control" rows="4"></textarea>
+                <span asp-validation-for="ViolationDescription" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <button type="submit" class="btn btn-primary">Calculate Risk</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@if (!string.IsNullOrEmpty(Model.PredictedRisk))
+{
+    <hr />
+    <div class="alert alert-info mt-4">
+        <h4>Result:</h4>
+        <p style="font-size: 1.2rem;">Risk detected: <strong>@Model.PredictedRisk</strong></p>
+    </div>
+}
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
